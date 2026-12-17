@@ -1,0 +1,12 @@
+.git
+.azure
+.venv
+__pycache__
+*.pyc
+.vscode
+.env
+.env.*
+*.pem
+*.key
+*.p12
+README.md

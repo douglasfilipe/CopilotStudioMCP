@@ -6,7 +6,7 @@ FROM python:3.14.2-alpine AS build
 RUN apk add --no-cache gcc g++ musl-dev python3-dev libffi-dev openssl-dev cargo pkgconfig
 
 # Copy the uv package manager tool from an official image.
-COPY --from=ghcr.io/astral-sh/uv:0.9.14 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /uvx /bin/
 
 # Set the working directory where we'll run commands and copy files.
 WORKDIR /code

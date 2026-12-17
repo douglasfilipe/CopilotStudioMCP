@@ -14,6 +14,10 @@ param principalId string = ''
 @description('Full container image reference to deploy (registry/name:tag)')
 param containerImage string = 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
 
+@description('Bearer token clients must send to call the MCP server')
+@secure()
+param mcpBearerToken string
+
 module fastmcp './resources.bicep' = {
   name: 'fastmcp-resources'
   params: {
@@ -21,6 +25,7 @@ module fastmcp './resources.bicep' = {
     location: location
     principalId: principalId
     containerImage: containerImage
+    mcpBearerToken: mcpBearerToken
   }
 }
 

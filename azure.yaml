@@ -6,5 +6,6 @@ services:
     project: .
     language: py
     docker:
+      remoteBuild: true
       path: ./Dockerfile
     host: containerapp

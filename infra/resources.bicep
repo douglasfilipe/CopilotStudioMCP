@@ -14,6 +14,10 @@ param principalId string
 @description('Full container image reference to deploy (registry/name:tag)')
 param containerImage string
 
+@description('Bearer token clients must send to call the MCP server')
+@secure()
+param mcpBearerToken string
+
 var nameToken = toLower(replace(environmentName, ' ', '-'))
 var uniqueToken = toLower(uniqueString(resourceGroup().id, environmentName))
 var tags = {
@@ -98,7 +102,12 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
         targetPort: 8000
         transport: 'auto'
       }
-      secrets: []
+      secrets: [
+        {
+          name: 'mcp-bearer-token'
+          value: mcpBearerToken
+        }
+      ]
       registries: [
         {
           server: acr.properties.loginServer
@@ -123,6 +132,10 @@ resource containerApp 'Microsoft.App/containerApps@2024-03-01' = {
             {
               name: 'MCP_ENTRY'
               value: 'deployed_mcp'
+            }
+            {
+              name: 'MCP_BEARER_TOKEN'
+              secretRef: 'mcp-bearer-token'
             }
           ]
         }
